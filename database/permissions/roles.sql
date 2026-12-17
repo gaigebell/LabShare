@@ -1,0 +1,2 @@
+-- Member A · M2 审核 DEFINER、角色与对象清单后编写 CREATE ROLE 和 GRANT。
+-- 运行角色只允许批准的过程和视图。不得在此保存口令。

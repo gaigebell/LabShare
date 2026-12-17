@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}统计报表 · LabShare{% endblock %}
+{% block content %}
+<a class="back" href="/">← 开发总览</a>
+<section class="panel">
+  <small>MEMBER C / 维护、异常与数据分析</small>
+  <h1>统计报表</h1>
+  <p>页面骨架已就绪。业务功能待实现。</p>
+  <a href="/api/v1/reports">查看 API 占位响应</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='member_c/reports.js') }}" defer></script>
+{% endblock %}

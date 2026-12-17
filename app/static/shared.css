@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f7fa; color: #172f47; font: 16px/1.65 system-ui, sans-serif; }
+.container { max-width: 1100px; margin: auto; padding-inline: 24px; }
+header { background: #102d47; color: #ceddea; }
+nav, .checks { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: center; }
+nav { min-height: 74px; padding-block: 12px; font-size: .9rem; }
+.brand { color: white; font-size: 1.45rem; font-weight: 750; }
+main.container { padding-block: 64px; }
+h1, h2 { font-weight: 700; margin: .6em 0; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: 1.16rem; }
+small, .back { color: #08766f; font-weight: 700; letter-spacing: .08em; }
+p { color: #52657a; }
+a { color: #135786; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.modules { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 20px; }
+.panel { padding: 24px; background: white; border: 1px solid #dce5eb; border-radius: 14px; margin-top: 20px; }
+.panel a { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #ecf0f3; }
+.checks { margin-top: 36px; font-size: .95rem; }
+.checks a { padding: 8px 14px; background: #e5eef6; border-radius: 8px; }

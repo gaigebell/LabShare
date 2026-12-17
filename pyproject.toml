@@ -1,0 +1,25 @@
+[project]
+name = "labshare"
+version = "0.1.0"
+description = "高校大型仪器共享与实验预约管理系统"
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["templates/**/*.html", "static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: requires a running MySQL instance",
+    "concurrency: requires two independent MySQL sessions",
+    "performance: requires the benchmark dataset",
+]

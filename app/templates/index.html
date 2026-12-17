@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<small>M0 / 工程初始化</small>
+<h1>开发总览</h1>
+<p>选择模块查看页面骨架。业务接口尚未启用。</p>
+<div class="modules">
+  <section class="panel">
+    <small>MEMBER A</small>
+    <h2>基础数据与人员资质</h2>
+    <a href="{{ url_for('auth.page') }}">用户认证 <span aria-hidden="true">→</span></a>
+    <a href="{{ url_for('master_data.page') }}">基础信息 <span aria-hidden="true">→</span></a>
+    <a href="{{ url_for('qualifications.page') }}">操作资质 <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="panel">
+    <small>MEMBER B</small>
+    <h2>预约与实验执行</h2>
+    <a href="{{ url_for('reservations.page') }}">预约分配 <span aria-hidden="true">→</span></a>
+    <a href="{{ url_for('experiments.page') }}">实验执行 <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="panel">
+    <small>MEMBER C</small>
+    <h2>维护、异常与数据分析</h2>
+    <a href="{{ url_for('maintenance.page') }}">维护计划 <span aria-hidden="true">→</span></a>
+    <a href="{{ url_for('incidents.page') }}">异常事件 <span aria-hidden="true">→</span></a>
+    <a href="{{ url_for('resources.page') }}">资源查询 <span aria-hidden="true">→</span></a>
+    <a href="{{ url_for('reports.page') }}">统计报表 <span aria-hidden="true">→</span></a>
+  </section>
+</div>
+<div class="checks"><strong>服务检查</strong>
+  <a href="/health">Flask 运行状态</a>
+  <a href="/health/db">MySQL 连接状态</a>
+</div>
+{% endblock %}

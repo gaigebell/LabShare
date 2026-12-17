@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}基础信息 · LabShare{% endblock %}
+{% block content %}
+<a class="back" href="/">← 开发总览</a>
+<section class="panel">
+  <small>MEMBER A / 基础数据与人员资质</small>
+  <h1>基础信息</h1>
+  <p>页面骨架已就绪。业务功能待实现。</p>
+  <a href="/api/v1/master-data">查看 API 占位响应</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='member_a/master_data.js') }}" defer></script>
+{% endblock %}

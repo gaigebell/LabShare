@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}用户认证 · LabShare{% endblock %}
+{% block content %}
+<a class="back" href="/">← 开发总览</a>
+<section class="panel">
+  <small>MEMBER A / 基础数据与人员资质</small>
+  <h1>用户认证</h1>
+  <p>页面骨架已就绪。业务功能待实现。</p>
+  <a href="/api/v1/auth">查看 API 占位响应</a>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='member_a/auth.js') }}" defer></script>
+{% endblock %}
