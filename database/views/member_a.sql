@@ -1,2 +1,8 @@
--- Member A · 资质有效期查询。
--- 待评审。当前初始化器不执行本文件。
+CREATE OR REPLACE VIEW v_expiring AS
+ SELECT q.*,t.name,t.staff_no,t.laboratory_id FROM qualification q JOIN technician t ON t.id=q.technician_id
+ WHERE t.is_active=1 AND q.valid_until BETWEEN NOW() AND NOW()+INTERVAL 30 DAY;
+CREATE OR REPLACE SQL SECURITY DEFINER VIEW v_my_profile AS
+ SELECT t.id,t.name,t.staff_no,t.contact,t.laboratory_id,q.grade,q.valid_from,q.valid_until,c.name AS category
+ FROM system_user u JOIN technician t ON t.id=u.technician_id
+ LEFT JOIN qualification q ON q.technician_id=t.id LEFT JOIN instrument_category c ON c.id=q.category_id
+ WHERE u.username=SUBSTRING_INDEX(USER(),'@',1) AND u.is_active AND t.is_active;

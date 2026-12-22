@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 
 import mysql.connector
+from flask import g, has_request_context
 
 from .config import database_options
 
@@ -11,6 +12,10 @@ from .config import database_options
 def connection():
     db = mysql.connector.connect(**database_options())
     try:
+        with db.cursor() as cur:
+            cur.execute("SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED")
+            if has_request_context() and g.get("user"):
+                cur.execute("SET @actor_id=%s", (g.user["id"],))
         yield db
     finally:
         db.close()
