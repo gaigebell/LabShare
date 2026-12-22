@@ -71,6 +71,10 @@ def test_renew_and_scope(client, mysql_db):
 
 def test_assets(client):
     sign_in(client, "manager")
+    listing = client.get("/api/v1/master-data")
+    assert listing.status_code == 200
+    devices = listing.json["data"]["instruments"]
+    assert any(d["asset_no"] == "EM-0001" and d["open_time"] == "00:00:00" for d in devices)
     url = "/api/v1/master-data/instruments"
     payload = dict(name="测试仪器",asset_no="BAD",category_id=1,open_time="08:00",
                    close_time="22:00",daily_limit_seconds=28800,daily_sample_limit=80)
