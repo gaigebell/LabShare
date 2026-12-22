@@ -1,20 +1,39 @@
-* { box-sizing: border-box; }
-body { margin: 0; background: #f4f7fa; color: #172f47; font: 16px/1.65 system-ui, sans-serif; }
-.container { max-width: 1100px; margin: auto; padding-inline: 24px; }
-header { background: #102d47; color: #ceddea; }
-nav, .checks { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: center; }
-nav { min-height: 74px; padding-block: 12px; font-size: .9rem; }
-.brand { color: white; font-size: 1.45rem; font-weight: 750; }
-main.container { padding-block: 64px; }
-h1, h2 { font-weight: 700; margin: .6em 0; }
-h1 { font-size: clamp(2rem, 4vw, 3rem); }
-h2 { font-size: 1.16rem; }
-small, .back { color: #08766f; font-weight: 700; letter-spacing: .08em; }
-p { color: #52657a; }
-a { color: #135786; text-decoration: none; }
-a:hover { text-decoration: underline; }
-.modules { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 20px; }
-.panel { padding: 24px; background: white; border: 1px solid #dce5eb; border-radius: 14px; margin-top: 20px; }
-.panel a { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #ecf0f3; }
-.checks { margin-top: 36px; font-size: .95rem; }
-.checks a { padding: 8px 14px; background: #e5eef6; border-radius: 8px; }
+:root{--ink:#16304a;--sea:#076e69;--border:#d7e2e6;--muted:#536b79}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f7;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{width:min(1220px,94%);margin:auto}
+header{background:#102e42;color:white;border-bottom:4px solid #43b8a5}
+nav,.actions,form{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+nav{min-height:72px;gap:clamp(10px,1.8vw,26px);padding:10px 0}
+a{color:var(--sea);text-decoration:none}
+nav a{color:#e0edef;font-weight:500}
+nav a:hover,nav a[aria-current]{color:#84f3ce}
+.brand{font-size:24px;font-weight:800;letter-spacing:-.7px;margin-right:auto;color:white}
+nav button{background:#29495e}
+main{padding:38px 0}
+h1,h2{font-weight:700;line-height:1.35;letter-spacing:-.02em}
+h1{font-size:29px;margin:8px 0 18px}
+h2{font-size:19px;margin:0 0 14px}
+small{font-size:13px;letter-spacing:1px;font-weight:700;color:var(--sea)}
+.muted,.panel p{color:var(--muted);margin:10px 0}
+.panel,.welcome{background:#fff;border:1px solid var(--border);padding:24px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 12px #153f5210;min-width:0}
+.welcome{margin-top:5vh;background:linear-gradient(115deg,#12354a,#086961);color:white;padding:clamp(30px,7vw,100px)}
+.welcome small{color:#a0ebd3}.welcome h1{font-size:clamp(32px,4vw,52px);margin:20px 0}.welcome .primary{display:inline-block;background:white;color:#105b58;margin-top:25px}
+.modules,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:18px;width:100%}
+.modules a{margin:0;color:var(--muted);transition:.16s}.modules a:hover{transform:translateY(-2px);border-color:#148678}.modules h2{color:var(--ink);margin:16px 0 6px}
+.login{max-width:430px;margin:7vh auto;padding:36px}
+.login form{display:grid;gap:20px}
+form{align-items:end;margin:12px 0;gap:16px}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+input,select,textarea,button,.primary{font:inherit;border-radius:7px;border:1px solid #bbccd4;min-height:40px;padding:7px 12px;color:var(--ink);background:#fff;max-width:100%;min-width:0;outline-color:#108880}
+button,.primary{border-color:transparent;background:var(--sea);color:white;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.13)}button:disabled{opacity:.48;cursor:default}
+.actions{margin:12px 0}.actions h2{margin:0 auto 0 0}
+.table-responsive{overflow:auto}
+table{width:100%;text-align:left;font-size:14px;border-collapse:collapse;margin:12px 0}
+td,th{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle;overflow-wrap:anywhere}
+th{white-space:nowrap;background:#edf4f5;color:#425e70}tr:hover td{background:#f5fafb}
+td button{padding:4px 10px;min-height:30px;font-size:13px;margin:2px;white-space:nowrap}
+td button+button,button[type=reset]{color:var(--ink);background:#e6eff2}
+[role=alert]{color:#ab3232!important}
+@media(max-width:700px){.panel{padding:16px}nav .brand{width:100%}form label{width:100%}table{min-width:590px}main{padding-top:18px}}

@@ -1,8 +1,7 @@
-"""Member A · 用户认证。"""
+from flask import Blueprint, render_template, session, request, g
 
-from flask import Blueprint, render_template
-
-from ..api import ApiError
+from ..api import success
+from ..services.member_a import account
 
 bp = Blueprint("auth", __name__)
 
@@ -13,5 +12,26 @@ def page():
 
 
 @bp.get("/api/v1/auth")
-def preview():
-    raise ApiError(501, "NOT_IMPLEMENTED", "用户认证接口尚未实现")
+def current():
+    return success(g.user)
+
+
+@bp.post("/api/v1/auth/login")
+def login():
+    uid, role = account.login(request.get_json())
+    session.clear()
+    session.permanent = True
+    session["user_id"] = uid
+    session["role"] = role
+    return success({"role": role})
+
+
+@bp.post("/api/v1/auth/logout")
+def logout():
+    session.clear()
+    return success({})
+
+
+@bp.get("/api/v1/auth/profile")
+def profile():
+    return success({"items": account.profile(g.user)})

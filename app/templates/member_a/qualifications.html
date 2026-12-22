@@ -1,14 +1,18 @@
 {% extends "base.html" %}
-{% block title %}操作资质 · LabShare{% endblock %}
 {% block content %}
-<a class="back" href="/">← 开发总览</a>
-<section class="panel">
-  <small>MEMBER A / 基础数据与人员资质</small>
-  <h1>操作资质</h1>
-  <p>页面骨架已就绪。业务功能待实现。</p>
-  <a href="/api/v1/qualifications">查看 API 占位响应</a>
-</section>
+<h1>操作资质</h1>
+<section class="panel"><h2>登记与续期</h2>
+<form id="qualifications">
+<label>技术员<select name="technician_id" required></select></label>
+<label>仪器类别<select name="category_id" required></select></label>
+<label>等级<select name="grade"><option>初级</option><option>中级</option><option>高级</option></select></label>
+<label>考核取得时间<input type="datetime-local" name="valid_from" step="1" required></label>
+<label>到期时间<input type="datetime-local" name="valid_until" step="1" required></label>
+<button>登记资质</button><button type="reset">重置</button></form></section>
+<section class="panel"><div class="actions"><h2>资质清单</h2>
+<select id="filter" aria-label="筛选技术员"></select>
+<select id="soon" aria-label="筛选有效期"><option value="">全部期限</option><option value="1">30 天内到期</option></select></div>
+<div class="table-responsive" id="qualificationsTable"></div></section>
+<section class="panel"><h2>变更前记录 · 最近 20 条</h2><div class="table-responsive" id="history"></div></section>
 {% endblock %}
-{% block scripts %}
-<script src="{{ url_for('static', filename='member_a/qualifications.js') }}" defer></script>
-{% endblock %}
+{% block scripts %}<script src="/static/member_a/records.js"></script>{% endblock %}

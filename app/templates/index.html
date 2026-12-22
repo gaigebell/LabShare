@@ -1,33 +1,27 @@
 {% extends "base.html" %}
 {% block content %}
-<small>M0 / 工程初始化</small>
-<h1>开发总览</h1>
-<p>选择模块查看页面骨架。业务接口尚未启用。</p>
+{% if not session.user_id %}
+<section class="welcome"><small>LABSHARE &nbsp; / &nbsp; 公共实验中心</small>
+<h1>大型仪器共享与实验预约</h1><p>在同一处查询设备、安排实验和跟踪实验室运行情况。</p>
+<a class="primary" href="/auth">登录工作台 →</a></section>
+{% elif session.role == "TECHNICIAN" %}
+<section class="panel"><h1>我的档案与资质</h1><div id="profile"></div></section>
+<script src="/static/member_a/profile.js"></script>
+{% else %}
+<small>公共实验中心 &nbsp; / &nbsp; 主管工作台</small>
+<h1>实验室工作台</h1>
 <div class="modules">
-  <section class="panel">
-    <small>MEMBER A</small>
-    <h2>基础数据与人员资质</h2>
-    <a href="{{ url_for('auth.page') }}">用户认证 <span aria-hidden="true">→</span></a>
-    <a href="{{ url_for('master_data.page') }}">基础信息 <span aria-hidden="true">→</span></a>
-    <a href="{{ url_for('qualifications.page') }}">操作资质 <span aria-hidden="true">→</span></a>
-  </section>
-  <section class="panel">
-    <small>MEMBER B</small>
-    <h2>预约与实验执行</h2>
-    <a href="{{ url_for('reservations.page') }}">预约分配 <span aria-hidden="true">→</span></a>
-    <a href="{{ url_for('experiments.page') }}">实验执行 <span aria-hidden="true">→</span></a>
-  </section>
-  <section class="panel">
-    <small>MEMBER C</small>
-    <h2>维护、异常与数据分析</h2>
-    <a href="{{ url_for('maintenance.page') }}">维护计划 <span aria-hidden="true">→</span></a>
-    <a href="{{ url_for('incidents.page') }}">异常事件 <span aria-hidden="true">→</span></a>
-    <a href="{{ url_for('resources.page') }}">资源查询 <span aria-hidden="true">→</span></a>
-    <a href="{{ url_for('reports.page') }}">统计报表 <span aria-hidden="true">→</span></a>
-  </section>
+{% for slug,name,detail in [
+('resources','仪器资源','按时段查询空闲设备与剩余额度'),
+('reservations','预约分配','选择仪器并安排持证技术员'),
+('experiments','实验执行','登记上机、完成时间与实际样品'),
+('maintenance','维护计划','安排维护时间，管理计划冲突'),
+('incidents','异常处理','登记和处理实验异常'),
+('reports','运行报表','查看月度利用率和技术员工作量'),
+('master-data','基础档案','管理本室仪器和技术员'),
+('qualifications','操作资质','登记、续期与到期提醒')] %}
+<a href="/{{ slug }}" class="panel"><small>0{{ loop.index }} ↗</small><h2>{{ name }}</h2>{{ detail }}</a>
+{% endfor %}
 </div>
-<div class="checks"><strong>服务检查</strong>
-  <a href="/health">Flask 运行状态</a>
-  <a href="/health/db">MySQL 连接状态</a>
-</div>
+{% endif %}
 {% endblock %}

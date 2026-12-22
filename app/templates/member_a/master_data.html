@@ -1,14 +1,24 @@
 {% extends "base.html" %}
-{% block title %}基础信息 · LabShare{% endblock %}
 {% block content %}
-<a class="back" href="/">← 开发总览</a>
+<h1>基础档案</h1>
 <section class="panel">
-  <small>MEMBER A / 基础数据与人员资质</small>
-  <h1>基础信息</h1>
-  <p>页面骨架已就绪。业务功能待实现。</p>
-  <a href="/api/v1/master-data">查看 API 占位响应</a>
-</section>
+<h2>仪器</h2>
+<form id="instruments">
+<label>仪器编号<input name="asset_no" pattern="[A-Z]{2}-[0-9]{4}" title="例如 EM-0001" placeholder="EM-0001" required></label>
+<label>仪器名称<input name="name" required></label>
+<label>仪器类别<select name="category_id" required></select></label>
+<label>开放时间<input type="time" name="open_time" step="1" value="08:00" required></label>
+<label>关闭时间<input type="time" name="close_time" step="1" value="22:00" required></label>
+<label>单日机时上限（小时）<input type="number" step="any" min="0.0001" max="24" name="hours" value="8" required></label>
+<label>单日样品上限<input type="number" min="1" name="daily_sample_limit" required></label>
+<button>保存仪器</button><button type="reset">重置</button>
+</form><p class="muted">新增仪器默认为空闲。上机、维护和异常会自动更新可用状态。</p>
+<div class="table-responsive" id="instrumentsTable"></div></section>
+<section class="panel"><h2>技术员</h2>
+<form id="technicians">
+<label>工号<input name="staff_no" required></label><label>姓名<input name="name" required></label>
+<label>联系方式<input name="contact" required></label>
+<button>保存技术员</button><button type="reset">重置</button>
+</form><div class="table-responsive" id="techniciansTable"></div></section>
 {% endblock %}
-{% block scripts %}
-<script src="{{ url_for('static', filename='member_a/master_data.js') }}" defer></script>
-{% endblock %}
+{% block scripts %}<script src="/static/member_a/records.js"></script>{% endblock %}

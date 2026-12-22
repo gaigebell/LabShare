@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 
+import os
 import mysql.connector
 from flask import g, has_request_context
 
@@ -9,13 +10,20 @@ from .config import database_options
 
 
 @contextmanager
-def connection():
-    db = mysql.connector.connect(**database_options())
+def connection(*, identity=None):
+    options = database_options()
+    if identity is not None:
+        if identity not in {"tech1", "tech2", "manager", "manager2"}:
+            raise ValueError("Unknown demo identity")
+        options.update(user=identity, password=os.environ["DB_" + identity.upper()])
+    elif has_request_context() and os.getenv("DB_LABSHARE_WEB"):
+        options.update(user="labshare_web", password=os.environ["DB_LABSHARE_WEB"])
+    db = mysql.connector.connect(**options)
     try:
         with db.cursor() as cur:
             cur.execute("SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED")
-            if has_request_context() and g.get("user"):
-                cur.execute("SET @actor_id=%s", (g.user["id"],))
+            actor = g.user["id"] if has_request_context() and g.get("user") else None
+            cur.execute("SET @actor_id=%s", (actor,))
         yield db
     finally:
         db.close()

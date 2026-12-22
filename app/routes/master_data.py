@@ -1,8 +1,6 @@
-"""Member A · 基础信息。"""
-
-from flask import Blueprint, render_template
-
-from ..api import ApiError
+from flask import Blueprint, render_template, request, g
+from ..api import success
+from ..services.member_a import records
 
 bp = Blueprint("master_data", __name__)
 
@@ -13,5 +11,17 @@ def page():
 
 
 @bp.get("/api/v1/master-data")
-def preview():
-    raise ApiError(501, "NOT_IMPLEMENTED", "基础信息接口尚未实现")
+def directory():
+    return success(records.directory(g.user["laboratory_id"]))
+
+
+@bp.post("/api/v1/master-data/<kind>")
+@bp.patch("/api/v1/master-data/<kind>/<int:key>")
+def save(kind, key=None):
+    uid = records.save(g.user["laboratory_id"], kind, request.get_json(), key)
+    return success({"id": uid}, 200 if key else 201)
+
+
+@bp.post("/api/v1/master-data/<kind>/<int:key>/retire")
+def retire(kind, key):
+    return success({"id": records.save(g.user["laboratory_id"], kind, {}, key, True)})

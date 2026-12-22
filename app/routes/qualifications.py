@@ -1,8 +1,6 @@
-"""Member A · 操作资质。"""
-
-from flask import Blueprint, render_template
-
-from ..api import ApiError
+from flask import Blueprint, render_template, request, g
+from ..api import success
+from ..services.member_a import records
 
 bp = Blueprint("qualifications", __name__)
 
@@ -13,5 +11,12 @@ def page():
 
 
 @bp.get("/api/v1/qualifications")
-def preview():
-    raise ApiError(501, "NOT_IMPLEMENTED", "操作资质接口尚未实现")
+def qualifications():
+    return success(records.qualifications(g.user["laboratory_id"]))
+
+
+@bp.post("/api/v1/qualifications")
+@bp.patch("/api/v1/qualifications/<int:key>")
+def qualify(key=None):
+    uid = records.qualify(g.user["laboratory_id"], request.get_json(), key)
+    return success({"id": uid}, 200 if key else 201)
