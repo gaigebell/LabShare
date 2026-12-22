@@ -3,6 +3,8 @@ services:
   mysql:
     image: mysql:8.4
     command:
+      # Isolated course databases do not replicate. Avoid granting SUPER for trigger DDL.
+      - --skip-log-bin
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_0900_ai_ci
       - --default-storage-engine=InnoDB
