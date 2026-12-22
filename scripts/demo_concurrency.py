@@ -21,29 +21,24 @@ def run_race():
         bookings = [insert_booking(c, lab, instrument, 1, 1, start, end, 4) for _ in range(2)]
     gate = Barrier(2, timeout=10)
 
-    def worker(booking, technician):
-        with transaction() as db, db.cursor() as c:
-            c.execute("SELECT CONNECTION_ID(),@@transaction_isolation")
-            session, isolation = c.fetchone()
-            c.execute("SET SESSION innodb_lock_wait_timeout=5")
-            gate.wait()
-            before = perf_counter()
-            try:
-                apply_action(c, lab, booking, "assign", technician=technician)
-                # The winning session keeps its instrument lock while its peer waits.
-                sleep(0.25)
-            except Error as exc:
-                exc.race_details = (session, isolation, round((perf_counter()-before)*1000))
-                raise
-            return session, isolation, round((perf_counter()-before)*1000), "COMMIT"
-
     def attempt(booking, technician):
         try:
-            return worker(booking, technician)
+            with transaction() as db, db.cursor() as c:
+                c.execute("SELECT CONNECTION_ID(),@@transaction_isolation")
+                session, isolation = c.fetchone()
+                c.execute("SET SESSION innodb_lock_wait_timeout=5")
+                gate.wait()
+                before = perf_counter()
+                apply_action(c, lab, booking, "assign", technician=technician)
+                # Hold the instrument lock briefly so the second session has to wait.
+                sleep(0.25)
+            outcome = "COMMIT"
         except Error as exc:
+            # Leaving transaction() first guarantees rollback even for expected conflicts.
             if exc.errno != 1644 or exc.msg != "预约时段冲突":
                 raise
-            return *exc.race_details, "ROLLBACK " + exc.msg
+            outcome = "ROLLBACK " + exc.msg
+        return session, isolation, round((perf_counter()-before)*1000), outcome
 
     try:
         with ThreadPoolExecutor(max_workers=2) as pool:

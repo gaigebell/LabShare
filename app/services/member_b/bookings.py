@@ -102,7 +102,7 @@ def insert_booking(c, lab, instrument, applicant, group, start, end, samples):
         INSERT INTO reservation
             (booking_no,applicant_id,group_id,instrument_id,start_at,end_at,sample_count)
         VALUES (%s,%s,%s,%s,%s,%s,%s)
-    """, ("R-" + uuid4().hex, applicant, group, instrument, start, end, samples))
+    """, (f"R{start:%y%m%d}-{uuid4().hex[:12].upper()}", applicant, group, instrument, start, end, samples))
     return c.lastrowid
 
 
@@ -116,7 +116,9 @@ def create(lab, data):
         raise ApiError(400, "INVALID_INPUT", "须在同日且开始早于结束")
     with transaction() as db, db.cursor() as c:
         booking = insert_booking(c, lab, instrument, applicant, group, start, end, samples)
-    return {"id": str(booking), "status": "PENDING"}
+        c.execute("SELECT booking_no FROM reservation WHERE id=%s", (booking,))
+        number = c.fetchone()[0]
+    return {"id": str(booking), "booking_no": number, "status": "PENDING"}
 
 
 def apply_action(c, lab, booking, action, technician=None, samples=None):

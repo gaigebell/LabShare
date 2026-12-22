@@ -39,7 +39,7 @@ function queueView(path, actions, renderExtras) {
         box.append(note);
       }
     };
-    cell("#" + item.id, states[item.status]);
+    cell("#" + item.id + " · " + states[item.status], item.booking_no);
     cell(item.asset_no + " · " + item.instrument, item.technician || "待指定");
     cell(item.applicant, item.group_name);
     cell(date(item.start_at) + " – " + item.end_at.slice(11, 19), item.sample_count + " 个样品");

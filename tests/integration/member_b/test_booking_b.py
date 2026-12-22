@@ -174,6 +174,8 @@ def test_api_workflow(client, mysql_db):
     booking = response.json["data"]["id"]
     path = root+"/"+booking
     try:
+        listed = client.get(root).json["data"]["items"]
+        assert listed[0]["booking_no"] == response.json["data"]["booking_no"]
         people = client.get(path+"/candidates").json["data"]["items"]
         assert {"1", "2"} <= {p["id"] for p in people}
         assert {"3", "4"}.isdisjoint(p["id"] for p in people)

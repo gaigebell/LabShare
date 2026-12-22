@@ -6,6 +6,14 @@
   const available = document.querySelector("#availability");
   const lookup = document.querySelector("#lookup");
 
+  // The lab uses UTC+8 regardless of the browser locale.
+  const local = new Date(Date.now() + (8 * 60 + 3) * 60000);
+  local.setUTCSeconds(0, 0);
+  if (local.getUTCHours() === 23) local.setUTCHours(24, 0);
+  fields.start_at.value = local.toISOString().slice(0, 16);
+  local.setUTCHours(local.getUTCHours() + 1);
+  fields.end_at.value = local.toISOString().slice(0, 16);
+
   function clearResults() {
     fields.instrument_id.replaceChildren(new Option("请先查询可用仪器", ""));
     available.textContent = "";
@@ -72,9 +80,9 @@
     criteria.forEach(field => body[field.name] = field.value);
     event.submitter.disabled = true;
     try {
-      const {id} = await api("/reservations", {method: "POST", body});
+      const {id, booking_no} = await api("/reservations", {method: "POST", body});
       clearResults();
-      await refresh("已创建预约 #" + id + "，请选择技术员完成分配。", 1);
+      await refresh("已创建预约 #" + id + "（" + booking_no + "），请选择技术员完成分配。", 1);
     } catch (error) {
       showError(error);
     } finally {
