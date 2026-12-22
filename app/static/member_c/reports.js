@@ -4,6 +4,27 @@ monthly.elements.month.value = local(0).slice(0, 7);
 workload.elements.start_at.value = local(0).slice(0, 7) + '-01T00:00';
 workload.elements.end_at.value = local(1440).slice(0,10) + 'T00:00';
 let chart;
+let monthRows = [];
+el('chartLibrary').addEventListener('load', drawChart);
+
+function drawChart() {
+  chart?.destroy();
+  el('chart').hidden = true;
+  if (!window.Chart || !monthRows.length) return;
+  el('chart').hidden = false;
+  chart = new Chart(el('chart'), {
+    type: 'bar',
+    options: {scales: {y: {beginAtZero: true}}},
+    data: {
+      labels: monthRows.map(i => i.asset_no),
+      datasets: [{
+        label: '仪器利用率 (%)',
+        data: monthRows.map(i => i.utilization),
+        backgroundColor: '#107b77'
+      }]
+    }
+  });
+}
 handle(monthly, async body => {
   const {items} = await api('/reports/monthly?' + new URLSearchParams(body));
   const summary = items[0];
@@ -12,16 +33,8 @@ handle(monthly, async body => {
   table('monthly', ['仪器', '完成单数', '实际机时', '可用机时', '利用率', '异常', '维护'],
     items.map(i => [i.asset_no, i.completed_count, hours(i.used_seconds), hours(i.capacity_seconds),
       i.utilization == null ? '—' : Number(i.utilization) + '%', i.incident_count, i.maintenance_count]));
-  chart?.destroy();
-  if (window.Chart && items.length) {
-    el('chart').hidden = false;
-    chart = new Chart(el('chart'), {
-      type:'bar', options:{scales:{y:{beginAtZero:true}}},
-      data:{labels:items.map(i => i.asset_no), datasets:[{
-        label:'仪器利用率 (%)', data:items.map(i => i.utilization), backgroundColor:'#107b77'
-      }]}
-    });
-  }
+  monthRows = items;
+  drawChart();
 });
 handle(workload, async body => {
   const {items, summary} = await api('/reports/workload?' + new URLSearchParams(body));

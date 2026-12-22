@@ -68,25 +68,29 @@ def workload(lab, args):
     tech = positive(args.get("technician_id"))
     start, end = interval(args)
     with connection() as db, db.cursor(dictionary=True) as cur:
-        cur.execute("SELECT id FROM technician WHERE laboratory_id=%s AND id=%s", (lab, tech))
-        if not cur.fetchone():
-            missing()
-        summary = rows(cur, """
-            SELECT COUNT(*) AS completed_count,
-                   COALESCE(SUM(TIMESTAMPDIFF(SECOND,r.actual_start,r.actual_end)),0) AS used_seconds,
-                   COALESCE(SUM(r.actual_samples),0) AS samples
-            FROM reservation r JOIN instrument i ON i.id=r.instrument_id
-            WHERE i.laboratory_id=%s AND r.technician_id=%s AND r.status='COMPLETED'
-              AND r.actual_start >= %s AND r.actual_start < %s
-        """, (lab, tech, start, end))[0]
-        events = rows(cur, """
-            SELECT e.id,e.reported_at,e.description,e.status,e.resolution,i.asset_no,r.booking_no
-            FROM incident e JOIN instrument i ON i.id=e.instrument_id
-            LEFT JOIN reservation r ON r.id=e.reservation_id
-            WHERE i.laboratory_id=%s AND COALESCE(e.technician_id,r.technician_id)=%s
-              AND e.reported_at >= %s AND e.reported_at < %s ORDER BY e.reported_at DESC
-        """, (lab, tech, start, end))
-        return {"summary": summary, "items": events}
+        return read_workload(cur, lab, tech, start, end)
+
+
+def read_workload(cur, lab, tech, start, end):
+    cur.execute("SELECT id FROM technician WHERE laboratory_id=%s AND id=%s", (lab, tech))
+    if not cur.fetchone():
+        missing()
+    summary = rows(cur, """
+        SELECT COUNT(*) AS completed_count,
+               COALESCE(SUM(TIMESTAMPDIFF(SECOND,r.actual_start,r.actual_end)),0) AS used_seconds,
+               COALESCE(SUM(r.actual_samples),0) AS samples
+        FROM reservation r JOIN instrument i ON i.id=r.instrument_id
+        WHERE i.laboratory_id=%s AND r.technician_id=%s AND r.status='COMPLETED'
+          AND r.actual_start >= %s AND r.actual_start < %s
+    """, (lab, tech, start, end))[0]
+    events = rows(cur, """
+        SELECT e.id,e.reported_at,e.description,e.status,e.resolution,i.asset_no,r.booking_no
+        FROM incident e JOIN instrument i ON i.id=e.instrument_id
+        LEFT JOIN reservation r ON r.id=e.reservation_id
+        WHERE i.laboratory_id=%s AND COALESCE(e.technician_id,r.technician_id)=%s
+          AND e.reported_at >= %s AND e.reported_at < %s ORDER BY e.reported_at DESC
+    """, (lab, tech, start, end))
+    return {"summary": summary, "items": events}
 
 
 def monthly(lab, args):

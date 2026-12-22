@@ -25,7 +25,7 @@
 </section>
 {% endblock %}
 {% block scripts %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<script id="chartLibrary" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" async></script>
 <script src="{{ url_for('static', filename='member_c/common.js') }}" defer></script>
 <script src="{{ url_for('static', filename='member_c/reports.js') }}" defer></script>
 {% endblock %}
