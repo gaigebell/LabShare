@@ -1,8 +1,7 @@
-"""Member C · 异常事件。"""
+from flask import Blueprint, g, render_template, request
 
-from flask import Blueprint, render_template
-
-from ..api import ApiError
+from ..api import success
+from ..services.member_c import operations
 
 bp = Blueprint("incidents", __name__)
 
@@ -13,5 +12,15 @@ def page():
 
 
 @bp.get("/api/v1/incidents")
-def preview():
-    raise ApiError(501, "NOT_IMPLEMENTED", "异常事件接口尚未实现")
+def events():
+    return success(operations.listing(g.user["laboratory_id"], incidents=True))
+
+
+@bp.post("/api/v1/incidents")
+def report():
+    return success(operations.report(g.user["laboratory_id"], request.get_json()), 201)
+
+
+@bp.patch("/api/v1/incidents/<int:record>")
+def resolve(record):
+    return success(operations.resolve(g.user["laboratory_id"], record, request.get_json()))

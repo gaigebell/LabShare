@@ -1,8 +1,7 @@
-"""Member C · 统计报表。"""
+from flask import Blueprint, g, render_template, request
 
-from flask import Blueprint, render_template
-
-from ..api import ApiError
+from ..api import success
+from ..services.member_c import analytics
 
 bp = Blueprint("reports", __name__)
 
@@ -13,5 +12,15 @@ def page():
 
 
 @bp.get("/api/v1/reports")
-def preview():
-    raise ApiError(501, "NOT_IMPLEMENTED", "统计报表接口尚未实现")
+def technicians():
+    return success(analytics.technicians(g.user["laboratory_id"]))
+
+
+@bp.get("/api/v1/reports/workload")
+def workload():
+    return success(analytics.workload(g.user["laboratory_id"], request.args))
+
+
+@bp.get("/api/v1/reports/monthly")
+def monthly():
+    return success(analytics.monthly(g.user["laboratory_id"], request.args))

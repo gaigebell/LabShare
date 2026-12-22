@@ -1,14 +1,22 @@
 {% extends "base.html" %}
-{% block title %}资源查询 · LabShare{% endblock %}
+{% block title %}仪器资源 · LabShare{% endblock %}
 {% block content %}
-<a class="back" href="/">← 开发总览</a>
 <section class="panel">
-  <small>MEMBER C / 维护、异常与数据分析</small>
-  <h1>资源查询</h1>
-  <p>页面骨架已就绪。业务功能待实现。</p>
-  <a href="/api/v1/resources">查看 API 占位响应</a>
+  <h1>仪器资源</h1>
+  <form id="slot">
+    <label>开始<input type="datetime-local" name="start_at" required></label>
+    <label>结束<input type="datetime-local" name="end_at" required></label>
+    <label>样品数量<input type="number" min="1" name="sample_count" value="1" required></label>
+    <button type="submit">查询可用仪器</button>
+  </form>
+</section>
+<section class="panel">
+  <h2 id="count" aria-live="polite">可用性</h2>
+  <p class="muted">剩余额度按全天计划用量扣减。实际分配时再次核验时段、额度和资质。</p>
+  <div id="availability" class="table-responsive"></div>
 </section>
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='member_c/common.js') }}" defer></script>
 <script src="{{ url_for('static', filename='member_c/resources.js') }}" defer></script>
 {% endblock %}

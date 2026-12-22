@@ -1,8 +1,7 @@
-"""Member C · 维护计划。"""
+from flask import Blueprint, g, render_template, request
 
-from flask import Blueprint, render_template
-
-from ..api import ApiError
+from ..api import success
+from ..services.member_c import operations
 
 bp = Blueprint("maintenance", __name__)
 
@@ -13,5 +12,20 @@ def page():
 
 
 @bp.get("/api/v1/maintenance")
-def preview():
-    raise ApiError(501, "NOT_IMPLEMENTED", "维护计划接口尚未实现")
+def plans():
+    return success(operations.listing(g.user["laboratory_id"], incidents=False))
+
+
+@bp.post("/api/v1/maintenance")
+def create():
+    return success(operations.save_plan(g.user["laboratory_id"], request.get_json()), 201)
+
+
+@bp.patch("/api/v1/maintenance/<int:record>")
+def modify(record):
+    return success(operations.save_plan(g.user["laboratory_id"], request.get_json(), record))
+
+
+@bp.post("/api/v1/maintenance/<int:record>/cancel")
+def cancel(record):
+    return success(operations.cancel(g.user["laboratory_id"], record))
