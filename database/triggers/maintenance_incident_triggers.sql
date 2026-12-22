@@ -65,7 +65,7 @@ BEGIN
     END IF;
     SET NEW.resolved_at=NOW();
     INSERT INTO history_log (instrument_id,actor_id,reason,source_type,source_id,old_data)
-    VALUES (OLD.instrument_id,@actor_id,'异常处理','INCIDENT',OLD.id,
+    VALUES (OLD.instrument_id,NULLIF(@actor_id,0),'异常处理','INCIDENT',OLD.id,
         JSON_OBJECT('id',OLD.id,'instrument_id',OLD.instrument_id,'reservation_id',OLD.reservation_id,
                     'technician_id',OLD.technician_id,'reported_at',OLD.reported_at,
                     'description',OLD.description,'status',OLD.status,
@@ -85,7 +85,7 @@ CREATE TRIGGER instrument_history AFTER UPDATE ON instrument FOR EACH ROW
 BEGIN
     IF OLD.status <> NEW.status THEN
         INSERT INTO history_log (instrument_id,source_id,actor_id,old_status,new_status,reason)
-        VALUES (NEW.id,NEW.id,@actor_id,OLD.status,NEW.status,'仪器状态变更');
+        VALUES (NEW.id,NEW.id,NULLIF(@actor_id,0),OLD.status,NEW.status,'仪器状态变更');
     END IF;
 END$$
 DELIMITER ;

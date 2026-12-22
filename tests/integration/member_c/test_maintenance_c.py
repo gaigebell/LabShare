@@ -6,6 +6,7 @@ from uuid import uuid4
 import pytest
 from mysql.connector import Error, IntegrityError
 
+from app.database import connection
 from app.services.member_c.analytics import RESOURCE_SQL, read_workload
 
 pytestmark = pytest.mark.integration
@@ -201,3 +202,20 @@ def test_http(client, slot):
         **args, "instrument_id": 5, "reason": "跨实验室"
     }).status_code == 404
     assert client.post("/api/v1/incidents", json={"instrument_id": 5, "description": "跨实验室"}).status_code == 404
+
+
+def test_audit_actor_is_connection_local():
+    # MySQL may cache a trigger after first use by a signed-in session. A fresh
+    # background connection has no actor and must not inherit an ID or write 0.
+    for actor in (1, None, 4, None):
+        instrument = 5 if actor == 4 else 4
+        with connection() as db, db.cursor() as cursor:
+            if actor:
+                cursor.execute("SET @actor_id=%s", (actor,))
+            cursor.execute("SELECT status FROM instrument WHERE id=%s FOR UPDATE", (instrument,))
+            assert cursor.fetchone() == ("AVAILABLE",)
+            cursor.execute("UPDATE instrument SET status='FAULT' WHERE id=%s", (instrument,))
+            cursor.execute("""SELECT actor_id FROM history_log WHERE instrument_id=%s
+                              ORDER BY id DESC LIMIT 1""", (instrument,))
+            assert cursor.fetchone() == (actor,)
+            db.rollback()
