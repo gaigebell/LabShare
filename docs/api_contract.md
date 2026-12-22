@@ -1,35 +1,20 @@
-# HTTP 契约 v0
+# HTTP 课程版
 
-页面 GET / 和 GET /{模块} 输出 HTML。探针和 /api/v1 下使用 UTF-8 JSON。业务入口当前均为 GET 占位，固定返回 501。替换占位时由模块负责人同步更改测试和契约。禁止页面自行认定预约成功。
+GET /health、/health/db 分别探测应用和数据库。页面使用与模块同名的路径。以下业务路径均带 /api/v1 前缀，成功返回 {ok:true,data,error:null}，失败返回 {ok:false,data:null,error:{code,message}}。创建 201，其余成功 200。输入 400、未登录 401、越权 403、目标不存在 404、冲突或触发器拒绝 409、不可用 503。传 JSON 对象，业务时间以北京时间为准，ID 按不透明值传递。
 
-|当前路径|HTTP 与内容|
+|路径|方法及字段|
 |---|---|
-|GET /health|200，data 为 {"service":"labshare","status":"ok"}，不连库|
-|GET /health/db|参数化 SELECT 成功 200，data 为 {"database":"ok"}，配置或连接失败 503 DATABASE_UNAVAILABLE|
-|GET /api/v1/{模块}|501 NOT_IMPLEMENTED，模块名见下表|
+|/auth/login，/auth/logout|POST username、password；退出无参数|
+|/auth，/auth/profile|GET 当前身份、技术员本人视图|
+|/master-data|GET 本室人员、仪器、类别|
+|/master-data/technicians 或 instruments|POST，PATCH /{id}，POST /{id}/retire。人员 staff_no,name,contact。仪器 asset_no,name,category_id,open_time,close_time,daily_limit_seconds,daily_sample_limit|
+|/qualifications|GET 含 expiring、history，POST 或 PATCH /{id} 传 technician_id,category_id,grade,valid_from,valid_until|
+|/reservations|GET page，POST applicant_id,group_id,instrument_id,start_at,end_at,sample_count|
+|/reservations/{id}/candidates，/assign，/cancel|GET 候选，POST 分配传 technician_id，POST 取消|
+|/experiments|GET page，POST /{id}/start，POST /{id}/complete 传 actual_samples|
+|/maintenance|GET，POST instrument_id,start_at,end_at,reason，PATCH /{id} 同仪器改期，POST /{id}/cancel|
+|/incidents|GET，POST instrument_id,description,可选 reservation_id 和 reported_at，PATCH /{id} 传 resolution|
+|/resources|GET start_at,end_at,sample_count 和可选 category_id|
+|/reports|GET 技术员，GET /workload 传 technician_id,start_at,end_at，GET /monthly 传 month=YYYY-MM|
 
-```json
-{"ok":true,"data":{"service":"labshare","status":"ok"},"error":null}
-```
-
-```json
-{"ok":false,"data":null,"error":{"code":"NOT_IMPLEMENTED","message":"预约分配接口尚未实现"}}
-```
-
-## M3 接口提案（尚不可调用）
-
-以下路径都以 /api/v1 为前缀。字段 snake_case，BIGINT ID 对前端序列化为十进制字符串，时间 ISO 8601 带 +08:00，日期 YYYY-MM-DD。列表 data 含 items、page、page_size、total。默认第 1 页，每页 20，最多 100。
-
-|成员 / 模块|方法与相对路径|关键输入 → 返回|
-|---|---|---|
-|A auth|POST /auth/login、/auth/logout|username、password → 会话及角色，响应不含密码|
-|A master-data|GET、POST /master-data/instruments|laboratory_id、category_id 或资产字段 → 仪器列表或详情|
-|A qualifications|POST /qualifications，PATCH /qualifications/{id}|technician_id、category_id、valid_from、valid_until → 当前期限|
-|B reservations|POST /reservations，POST /reservations/{id}/assign 或 /cancel|创建传 applicant_id、group_id、instrument_id、start_at、end_at、sample_count，分配传 technician_id → id、status|
-|B experiments|POST /experiments/{reservation_id}/start 或 /complete|完成传 actual_samples → 状态与实际时间|
-|C maintenance|POST /maintenance，PATCH /maintenance/{id}，POST /maintenance/{id}/cancel|instrument_id、start_at、end_at、reason → 计划状态|
-|C incidents|POST /incidents，PATCH /incidents/{id}|instrument_id、description 或处理结果 → 异常和仪器状态|
-|C resources|GET /resources|date、category_id、可选时间窗 → 可用仪器和剩余秒数、样品数|
-|C reports|GET /reports/workload 或 /reports/monthly|month、laboratory_id → 工作量或月报|
-
-创建成功 201，其他成功 200。400 INVALID_INPUT、401 UNAUTHENTICATED、403 FORBIDDEN、404 NOT_FOUND、409 SLOT_CONFLICT / QUOTA_EXCEEDED / INVALID_STATE、422 QUALIFICATION_INVALID 为业务提案。现有框架级错误用 HTTP_404、HTTP_405 等，未处理异常 500 INTERNAL_ERROR。客户端按 code 处理，message 仅展示。
+登录、退出和本人查询之外的业务操作只开放给主管。实验室取自服务器会话映射。
