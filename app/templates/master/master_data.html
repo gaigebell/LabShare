@@ -1,0 +1,25 @@
+{# 实现责任人：钟启隽 #}
+{% extends "base.html" %}
+{% block content %}
+<h1>基础档案</h1>
+<section class="panel">
+<h2>仪器</h2>
+<form id="instruments">
+<label>仪器编号<input name="asset_no" pattern="[A-Z]{2}-[0-9]{4}" title="例如 EM-0001" placeholder="EM-0001" required></label>
+<label>仪器名称<input name="name" required></label>
+<label>仪器类别<select name="category_id" required></select></label>
+<label>开放时间<input type="time" name="open_time" step="1" value="08:00" required></label>
+<label>关闭时间<input type="time" name="close_time" step="1" value="22:00" required></label>
+<label>单日机时上限（小时）<input type="number" step="any" min="0.0001" max="24" name="hours" value="8" required></label>
+<label>单日样品上限<input type="number" min="1" name="daily_sample_limit" required></label>
+<button>保存仪器</button><button type="reset">重置</button>
+</form><p class="muted">新增仪器默认为空闲。上机、维护和异常会自动更新可用状态。</p>
+<div class="table-responsive" id="instrumentsTable"></div></section>
+<section class="panel"><h2>技术员</h2>
+<form id="technicians">
+<label>工号<input name="staff_no" required></label><label>姓名<input name="name" required></label>
+<label>联系方式<input name="contact" required></label>
+<button>保存技术员</button><button type="reset">重置</button>
+</form><div class="table-responsive" id="techniciansTable"></div></section>
+{% endblock %}
+{% block scripts %}<script src="/static/master/records.js"></script>{% endblock %}

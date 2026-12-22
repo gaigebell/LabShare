@@ -1,4 +1,5 @@
--- C · 维护状态由当前时间推导，撤销保留历史。
+-- 实现责任人：陈思睿
+-- 维护状态由当前时间推导，撤销保留历史。
 CREATE TABLE IF NOT EXISTS maintenance (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     instrument_id BIGINT UNSIGNED NOT NULL,

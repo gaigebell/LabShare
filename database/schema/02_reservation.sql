@@ -1,4 +1,5 @@
--- Member B · 预约和实验，设备固定，分配时指定技术员。实际机时由实际起止推导。
+-- 实现责任人：唐林
+-- 预约和实验，设备固定，分配时指定技术员。实际机时由实际起止推导。
 
 CREATE TABLE IF NOT EXISTS `research_group` (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

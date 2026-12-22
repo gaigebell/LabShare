@@ -1,0 +1,32 @@
+{# 实现责任人：陈思睿 #}
+{% extends "base.html" %}
+{% block title %}统计报表 · LabShare{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>实验室月报</h1>
+  <form id="month">
+    <label>统计月份<input type="month" name="month" required></label>
+    <button type="submit">生成月报</button>
+  </form>
+  <h2 id="totals" aria-live="polite"></h2>
+  <p class="muted">按实验实际开始月份统计完成单。利用率按实际机时除以当月可用机时计算，每日取开放时长与日上限的较小值。</p>
+  <div id="monthly" class="table-responsive"></div>
+  <canvas id="chart" style="max-height:250px" hidden></canvas>
+</section>
+<section class="panel">
+  <h2>技术员工作追踪</h2>
+  <form id="workload">
+    <label>技术员<select id="tech" name="technician_id" required></select></label>
+    <label>开始<input type="datetime-local" name="start_at" required></label>
+    <label>截止（不含）<input type="datetime-local" name="end_at" required></label>
+    <button type="submit">查询工作量</button>
+  </form>
+  <p id="summary" aria-live="polite"></p>
+  <div id="related" class="table-responsive"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script id="chartLibrary" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" async></script>
+<script src="{{ url_for('static', filename='operations/common.js') }}" defer></script>
+<script src="{{ url_for('static', filename='operations/reports.js') }}" defer></script>
+{% endblock %}

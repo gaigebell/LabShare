@@ -1,3 +1,4 @@
+-- 实现责任人：钟启隽
 -- Run by the installer only in the dedicated labshare instance.
 CREATE ROLE IF NOT EXISTS 'ls_technician','ls_supervisor','ls_web';
 GRANT SELECT ON labshare.v_my_profile TO 'ls_technician';

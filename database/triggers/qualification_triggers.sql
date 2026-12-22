@@ -1,3 +1,4 @@
+-- 实现责任人：钟启隽
 DROP TRIGGER IF EXISTS audit_qualification;
 DELIMITER $$
 CREATE TRIGGER audit_qualification AFTER UPDATE ON qualification FOR EACH ROW

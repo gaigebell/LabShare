@@ -1,14 +1,15 @@
+# 实现责任人：唐林
 from flask import Blueprint, g, render_template, request
 
 from ..api import success
-from ..services.member_b import bookings
+from ..services.reservation import bookings
 
 bp = Blueprint("experiments", __name__)
 
 
 @bp.get("/experiments")
 def page():
-    return render_template("member_b/experiments.html")
+    return render_template("reservation/experiments.html")
 
 
 @bp.get("/api/v1/experiments")

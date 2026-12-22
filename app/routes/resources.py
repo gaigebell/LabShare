@@ -1,14 +1,15 @@
+# 实现责任人：陈思睿
 from flask import Blueprint, g, render_template, request
 
 from ..api import success
-from ..services.member_c import analytics
+from ..services.operations import analytics
 
 bp = Blueprint("resources", __name__)
 
 
 @bp.get("/resources")
 def page():
-    return render_template("member_c/resources.html")
+    return render_template("operations/resources.html")
 
 
 @bp.get("/api/v1/resources")

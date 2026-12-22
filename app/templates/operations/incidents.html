@@ -1,0 +1,35 @@
+{# 实现责任人：陈思睿 #}
+{% extends "base.html" %}
+{% block title %}异常记录 · LabShare{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>异常记录</h1>
+  <p class="muted">登记异常将暂停接收新预约。处理完全部异常后，按实验进度自动恢复。</p>
+  <form id="issue">
+    <label>仪器<select id="device" name="instrument_id" required></select></label>
+    <label>关联预约 ID（可选）<input name="reservation_id" list="bookingList" pattern="[0-9]+" placeholder="选近期单号或输入 ID"></label>
+    <datalist id="bookingList"></datalist>
+    <label>发生时间（留空为当前）<input type="datetime-local" name="reported_at"></label>
+    <label>异常描述<input name="description" maxlength="500" required placeholder="仪器故障、样品损坏等"></label>
+    <button type="submit">登记异常</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>事件详情</h2>
+  <form id="resolve" hidden>
+    <strong id="resolveTitle"></strong>
+    <label>处理结论<input name="resolution" maxlength="500" required></label>
+    <button type="submit">确认已处理</button>
+    <button type="button" id="hideResolution">取消</button>
+  </form>
+  <div id="events" class="table-responsive" aria-live="polite"></div>
+</section>
+<section class="panel">
+  <h2>最近 50 条审计记录</h2>
+  <div id="history" class="table-responsive"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='operations/common.js') }}" defer></script>
+<script src="{{ url_for('static', filename='operations/incidents.js') }}" defer></script>
+{% endblock %}

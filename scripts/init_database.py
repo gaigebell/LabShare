@@ -1,3 +1,4 @@
+# 实现责任人：钟启隽
 """Install schema and programmable objects. Seed only an isolated new demo DB."""
 import argparse
 from secrets import token_urlsafe
@@ -9,6 +10,7 @@ from app.config import ROOT, ConfigurationError
 from app.database import connection
 
 SQL = ROOT / "database"
+STRUCTURE = ("schema", "views", "procedures", "triggers", "indexes")
 
 
 def run_file(cursor, path):
@@ -38,7 +40,7 @@ def seed(cursor):
 
 def initialize(demo=False):
     with connection() as db, db.cursor() as cursor:
-        for directory in ("schema", "views", "procedures", "triggers", "indexes"):
+        for directory in STRUCTURE:
             for path in sorted((SQL / directory).glob("*.sql")):
                 run_file(cursor, path)
         if demo:

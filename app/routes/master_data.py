@@ -1,13 +1,14 @@
+# 实现责任人：钟启隽
 from flask import Blueprint, render_template, request, g
 from ..api import success
-from ..services.member_a import records
+from ..services.master import records
 
 bp = Blueprint("master_data", __name__)
 
 
 @bp.get("/master-data")
 def page():
-    return render_template("member_a/master_data.html")
+    return render_template("master/master_data.html")
 
 
 @bp.get("/api/v1/master-data")

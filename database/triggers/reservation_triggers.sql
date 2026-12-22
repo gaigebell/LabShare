@@ -1,3 +1,4 @@
+-- 实现责任人：唐林
 DROP TRIGGER IF EXISTS bi_reservation;
 DROP TRIGGER IF EXISTS bu_reservation;
 DROP TRIGGER IF EXISTS au_reservation;

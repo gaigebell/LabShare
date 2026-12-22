@@ -1,3 +1,4 @@
+# 实现责任人：唐林
 """Run with python -m scripts.demo_concurrency in an initialized, independent demo DB."""
 
 from concurrent.futures import ThreadPoolExecutor
@@ -8,7 +9,7 @@ from time import perf_counter, sleep
 from mysql.connector import Error
 
 from app.database import transaction
-from app.services.member_b.bookings import apply_action, insert_booking
+from app.services.reservation.bookings import apply_action, insert_booking
 
 
 def run_race():

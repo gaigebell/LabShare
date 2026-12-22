@@ -1,3 +1,4 @@
+# 实现责任人：钟启隽
 """Install database identities in the dedicated local Compose demo only."""
 import os
 from secrets import token_urlsafe

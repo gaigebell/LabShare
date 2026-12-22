@@ -42,3 +42,7 @@ git diff --cached --check
 真实回归会写入测试档案和历史记录。性能脚本仅修改会话临时副本。抢约脚本保存输出后取消自身的演示单。原始证据见本机 artifacts/demo、artifacts/benchmarks、artifacts/screenshots，默认不随 Git 分发。运行说明和设计均为本地教学实验，未配置公网部署。
 
 [接口](docs/api_contract.md) · [ER](docs/er_diagram.md) · [字典](docs/data_dictionary.md) · [规范化](docs/normalization.md) · [测试](docs/test_plan.md) · [分工](docs/team_plan.md)
+
+## 最终交付
+
+业务目录和负责人见[分工说明](docs/team_plan.md)。运行 `python -m scripts.export_sql` 从数据库源文件生成 artifacts/sql 中的编号脚本和一键结构脚本，具体见[安装顺序](docs/sql_delivery.md)。重生成后请使用新文件打包，避免引用旧版本。

@@ -1,14 +1,15 @@
+# 实现责任人：钟启隽
 from flask import Blueprint, render_template, session, request, g
 
 from ..api import success
-from ..services.member_a import account
+from ..services.master import account
 
 bp = Blueprint("auth", __name__)
 
 
 @bp.get("/auth")
 def page():
-    return render_template("member_a/auth.html")
+    return render_template("master/auth.html")
 
 
 @bp.get("/api/v1/auth")

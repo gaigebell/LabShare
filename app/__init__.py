@@ -1,3 +1,4 @@
+# 实现责任人：钟启隽
 from secrets import token_hex
 from flask import Flask, render_template, request, session, g
 

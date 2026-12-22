@@ -1,3 +1,4 @@
+// 实现责任人：钟启隽
 async function api(path, options = {}) {
   const config = {...options, headers: {"Content-Type": "application/json"}};
   if (options.body !== undefined) config.body = JSON.stringify(options.body);

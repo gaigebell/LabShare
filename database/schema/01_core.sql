@@ -1,4 +1,5 @@
--- Member A · 账号、档案与资质
+-- 实现责任人：钟启隽
+-- 账号、档案与资质
 
 CREATE TABLE IF NOT EXISTS `center` (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

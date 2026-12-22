@@ -1,3 +1,4 @@
+{# 实现责任人：钟启隽 #}
 {% extends "base.html" %}
 {% block content %}
 {% if not session.user_id %}
@@ -6,7 +7,7 @@
 <a class="primary" href="/auth">登录工作台 →</a></section>
 {% elif session.role == "TECHNICIAN" %}
 <section class="panel"><h1>我的档案与资质</h1><div id="profile"></div></section>
-<script src="/static/member_a/profile.js"></script>
+<script src="/static/master/profile.js"></script>
 {% else %}
 <small>公共实验中心 &nbsp; / &nbsp; 主管工作台</small>
 <h1>实验室工作台</h1>

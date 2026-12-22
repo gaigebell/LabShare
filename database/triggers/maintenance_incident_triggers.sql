@@ -1,3 +1,4 @@
+-- 实现责任人：陈思睿
 DROP TRIGGER IF EXISTS maintenance_insert;
 DROP TRIGGER IF EXISTS maintenance_update;
 DROP TRIGGER IF EXISTS incident_validate;

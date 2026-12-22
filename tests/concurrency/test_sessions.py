@@ -1,4 +1,5 @@
-"""Transport check only. Reservation contention is a separate M4 test."""
+# 实现责任人：唐林
+"""Transport check only. Reservation contention is covered in test_contention.py."""
 
 import pytest
 

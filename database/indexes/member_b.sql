@@ -1,2 +1,0 @@
--- Member B · 候选组合索引 (instrument_id, start_at, end_at)。
--- 待评审。当前初始化器不执行本文件。

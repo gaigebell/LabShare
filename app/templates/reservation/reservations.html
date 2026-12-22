@@ -1,0 +1,31 @@
+{# 实现责任人：唐林 #}
+{% extends "base.html" %}
+{% block title %}预约分配 · LabShare{% endblock %}
+{% block content %}
+<h1>预约分配</h1>
+<p class="muted">按预约时段查询本室可用仪器，再为预约单分配持证技术员。</p>
+<section class="panel">
+  <h2>录入预约</h2>
+  <form id="booking">
+    <div class="grid">
+      <label>申请人及课题组<select name="applicant" required></select></label>
+      <label>开始时间<input name="start_at" type="datetime-local" required></label>
+      <label>结束时间<input name="end_at" type="datetime-local" required></label>
+      <label>计划样品数<input name="sample_count" type="number" min="1" value="1" required></label>
+    </div>
+    <div class="actions">
+      <button type="button" id="lookup">查询可用仪器</button>
+      <select name="instrument_id" aria-label="可用仪器" required>
+        <option value="">请先查询可用仪器</option>
+      </select>
+      <button type="submit">创建预约</button>
+    </div>
+    <p class="muted" role="status" id="availability"></p>
+  </form>
+</section>
+{% include "reservation/queue.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='reservation/queue.js') }}" defer></script>
+<script src="{{ url_for('static', filename='reservation/reservations.js') }}" defer></script>
+{% endblock %}
