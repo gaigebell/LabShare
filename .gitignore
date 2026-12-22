@@ -16,3 +16,4 @@ Thumbs.db
 artifacts/**/*
 !artifacts/**/
 !artifacts/**/.gitkeep
+/artifacts/work/

@@ -9,7 +9,11 @@ async function api(path, options = {}) {
   }
   return payload.data;
 }
-function showError(error) { window.alert(error.message); }
+function showError(error) {
+  const dialog = document.querySelector("#failure");
+  dialog.querySelector("p").textContent = error.message;
+  dialog.showModal();
+}
 document.addEventListener("DOMContentLoaded", () => {
   const logout = document.querySelector("#logout");
   if (logout) logout.onclick = async () => {

@@ -4,9 +4,9 @@ from contextlib import contextmanager
 
 import os
 import mysql.connector
-from flask import g, has_request_context
+from flask import g, has_request_context, request
 
-from .config import database_options
+from .config import ConfigurationError, database_options
 
 
 @contextmanager
@@ -16,7 +16,9 @@ def connection(*, identity=None):
         if identity not in {"tech1", "tech2", "manager", "manager2"}:
             raise ValueError("Unknown demo identity")
         options.update(user=identity, password=os.environ["DB_" + identity.upper()])
-    elif has_request_context() and os.getenv("DB_LABSHARE_WEB"):
+    elif has_request_context() and request.path.startswith("/api/v1/"):
+        if not os.getenv("DB_LABSHARE_WEB"):
+            raise ConfigurationError("请先为独立实验库安装角色")
         options.update(user="labshare_web", password=os.environ["DB_LABSHARE_WEB"])
     db = mysql.connector.connect(**options)
     try:

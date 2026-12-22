@@ -37,3 +37,8 @@ td button{padding:4px 10px;min-height:30px;font-size:13px;margin:2px;white-space
 td button+button,button[type=reset]{color:var(--ink);background:#e6eff2}
 [role=alert]{color:#ab3232!important}
 @media(max-width:700px){.panel{padding:16px}nav .brand{width:100%}form label{width:100%}table{min-width:590px}main{padding-top:18px}}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:14px;box-shadow:0 22px 60px #0c293942;padding:30px;color:var(--ink);width:min(440px,92vw)}
+dialog::backdrop{background:#0e253e73}
+dialog h2{color:#933b1b}dialog button{float:right}
+#queue td{min-width:118px}#queue tr:first-child td{background:#f5fbfa}

@@ -19,5 +19,7 @@
   {% if session.user_id %}<button id="logout">退出</button>{% else %}<a href="/auth">登录</a>{% endif %}
 </nav></header>
 <main class="wrap">{% block content %}{% endblock %}</main>
+<dialog id="failure" aria-labelledby="failureTitle"><h2 id="failureTitle">操作未完成</h2>
+<p></p><button type="button" onclick="this.closest('dialog').close()">我知道了</button></dialog>
 {% block scripts %}{% endblock %}
 </body></html>
