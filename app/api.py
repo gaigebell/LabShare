@@ -39,6 +39,10 @@ def register_errors(app):
     @app.errorhandler(ConfigurationError)
     @app.errorhandler(MySQLError)
     def handle_database(error):
+        if getattr(error, "errno", None) == 1644:
+            return failure(409, "BUSINESS_RULE", error.msg)
+        if getattr(error, "errno", None) in (1062, 3819, 1452, 1213, 1205):
+            return failure(409, "CONFLICT", "编号重复、数据约束冲突或资源忙，请检查后重试")
         app.logger.error("Database failure (%s)", type(error).__name__)
         return failure(503, "DATABASE_UNAVAILABLE", "数据库暂不可用")
 
