@@ -41,7 +41,7 @@ def directory(lab):
         cur.execute("SELECT id,name FROM instrument_category WHERE is_active ORDER BY id")
         categories = cur.fetchall()
         cur.execute("""SELECT id,name,category_id,asset_no,current_status AS status,
-            TIME_FORMAT(open_time,'%H:%i:%s') open_time,TIME_FORMAT(close_time,'%H:%i:%s') close_time,
+            CAST(open_time AS CHAR) open_time,CAST(close_time AS CHAR) close_time,
             daily_limit_seconds,daily_sample_limit FROM v_instrument_state
             WHERE laboratory_id=%s ORDER BY id""", (lab,))
         return dict(technicians=staff, categories=categories, instruments=cur.fetchall())
