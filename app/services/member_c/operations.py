@@ -111,7 +111,7 @@ def report(lab, data):
     with transaction() as db, db.cursor() as cur:
         lock_instrument(cur, lab, device)
         if booking:
-            cur.execute("SELECT id FROM reservation WHERE instrument_id=%s AND id=%s FOR UPDATE",
+            cur.execute("SELECT id FROM reservation WHERE instrument_id=%s AND id=%s FOR SHARE",
                         (device, booking))
             if not cur.fetchone():
                 missing()
