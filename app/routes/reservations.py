@@ -1,8 +1,7 @@
-"""Member B · 预约分配。"""
+from flask import Blueprint, g, render_template, request
 
-from flask import Blueprint, render_template
-
-from ..api import ApiError
+from ..api import success
+from ..services.member_b import bookings
 
 bp = Blueprint("reservations", __name__)
 
@@ -13,5 +12,25 @@ def page():
 
 
 @bp.get("/api/v1/reservations")
-def preview():
-    raise ApiError(501, "NOT_IMPLEMENTED", "预约分配接口尚未实现")
+def overview():
+    return success(bookings.overview(g.user["laboratory_id"], request.args.get("page", 1)))
+
+
+@bp.post("/api/v1/reservations")
+def create():
+    return success(bookings.create(g.user["laboratory_id"], request.get_json()), 201)
+
+
+@bp.get("/api/v1/reservations/<int:booking>/candidates")
+def candidates(booking):
+    return success({"items": bookings.candidates(g.user["laboratory_id"], booking)})
+
+
+@bp.post("/api/v1/reservations/<int:booking>/assign")
+def assign(booking):
+    return success(bookings.change(g.user["laboratory_id"], booking, "assign", request.get_json()))
+
+
+@bp.post("/api/v1/reservations/<int:booking>/cancel")
+def cancel(booking):
+    return success(bookings.change(g.user["laboratory_id"], booking, "cancel", {}))

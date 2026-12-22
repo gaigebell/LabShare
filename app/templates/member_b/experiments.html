@@ -1,14 +1,11 @@
 {% extends "base.html" %}
 {% block title %}实验执行 · LabShare{% endblock %}
 {% block content %}
-<a class="back" href="/">← 开发总览</a>
-<section class="panel">
-  <small>MEMBER B / 预约与实验执行</small>
-  <h1>实验执行</h1>
-  <p>页面骨架已就绪。业务功能待实现。</p>
-  <a href="/api/v1/experiments">查看 API 占位响应</a>
-</section>
+<h1>实验执行</h1>
+<p class="muted">由主管代录。开始和完成均按服务器当前时间登记，完成时填写实际处理样品数。</p>
+{% include "member_b/queue.html" %}
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='member_b/queue.js') }}" defer></script>
 <script src="{{ url_for('static', filename='member_b/experiments.js') }}" defer></script>
 {% endblock %}
