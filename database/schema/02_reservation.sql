@@ -1,4 +1,4 @@
--- Member B · 预约和实验，待分配可暂无技术员（D02、D03）。M0 草案，只新建缺失表。
+-- Member B · 预约和实验，设备固定，分配时指定技术员。实际机时由实际起止推导。
 
 CREATE TABLE IF NOT EXISTS `research_group` (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -42,6 +42,16 @@ CREATE TABLE IF NOT EXISTS `reservation` (
     actual_end DATETIME,
     actual_samples INT UNSIGNED,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT chk_booking_samples CHECK (sample_count > 0),
+    CONSTRAINT chk_booking_state CHECK (status IN ('PENDING','ASSIGNED','RUNNING','COMPLETED','CANCELLED')),
+    CONSTRAINT chk_booking_execution CHECK (
+        (status IN ('PENDING','ASSIGNED','CANCELLED') AND actual_start IS NULL
+            AND actual_end IS NULL AND actual_samples IS NULL)
+        OR (status = 'RUNNING' AND actual_start IS NOT NULL
+            AND actual_end IS NULL AND actual_samples IS NULL)
+        OR (status = 'COMPLETED' AND actual_start IS NOT NULL AND actual_end IS NOT NULL
+            AND actual_samples IS NOT NULL AND actual_samples > 0)
+    ),
     CHECK (start_at < end_at AND DATE(start_at) = DATE(end_at)),
     CHECK (status NOT IN ('ASSIGNED', 'RUNNING', 'COMPLETED') OR technician_id IS NOT NULL),
     CHECK (actual_end IS NULL OR (actual_start IS NOT NULL AND actual_start < actual_end))
