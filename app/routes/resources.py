@@ -1,8 +1,7 @@
-"""Member C · 资源查询。"""
+from flask import Blueprint, g, render_template, request
 
-from flask import Blueprint, render_template
-
-from ..api import ApiError
+from ..api import success
+from ..services.member_c import analytics
 
 bp = Blueprint("resources", __name__)
 
@@ -13,5 +12,5 @@ def page():
 
 
 @bp.get("/api/v1/resources")
-def preview():
-    raise ApiError(501, "NOT_IMPLEMENTED", "资源查询接口尚未实现")
+def resources():
+    return success(analytics.resources(g.user["laboratory_id"], request.args))
