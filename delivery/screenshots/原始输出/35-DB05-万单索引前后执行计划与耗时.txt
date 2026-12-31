@@ -1,0 +1,18 @@
+MySQL 8.4.13 | rows=10000 | (1, datetime.date(2024, 3, 1), datetime.date(2024, 3, 2)) | identical rows=10
+InnoDB temporary snapshot / warm up 3 times / median of 9, including fetch
+
+    SELECT id, start_at, end_at, sample_count
+    FROM c_slot_benchmark
+    WHERE instrument_id=%s AND start_at >= %s AND start_at < %s
+      AND status IN ('ASSIGNED','RUNNING','COMPLETED')
+    ORDER BY start_at,id
+
+before 2.108 ms
+-> Sort: c_slot_benchmark.start_at, c_slot_benchmark.id  (cost=999 rows=9024) (actual time=1.49..1.49 rows=10 loops=1)
+    -> Filter: ((c_slot_benchmark.instrument_id = 1) and (c_slot_benchmark.start_at >= TIMESTAMP'2024-03-01 00:00:00') and (c_slot_benchmark.start_at < TIMESTAMP'2024-03-02 00:00:00') and (c_slot_benchmark.`status` in ('ASSIGNED','RUNNING','COMPLETED')))  (cost=999 rows=9024) (actual time=0.063..1.48 rows=10 loops=1)
+        -> Table scan on c_slot_benchmark  (cost=999 rows=9024) (actual time=0.0594..1.03 rows=10000 loops=1)
+
+after 0.8991 ms
+-> Sort: c_slot_benchmark.start_at, c_slot_benchmark.id  (cost=13 rows=10) (actual time=0.963..0.964 rows=10 loops=1)
+    -> Filter: (c_slot_benchmark.`status` in ('ASSIGNED','RUNNING','COMPLETED'))  (cost=13 rows=10) (actual time=0.452..0.455 rows=10 loops=1)
+        -> Index range scan on c_slot_benchmark using ix_reservation_slot_c over (instrument_id = 1 AND '2024-03-01 00:00:00' <= start_at < '2024-03-02 00:00:00'), with index condition: ((c_slot_benchmark.instrument_id = 1) and (c_slot_benchmark.start_at >= TIMESTAMP'2024-03-01 00:00:00') and (c_slot_benchmark.start_at < TIMESTAMP'2024-03-02 00:00:00'))  (cost=13 rows=10) (actual time=0.0281..0.0301 rows=10 loops=1)
