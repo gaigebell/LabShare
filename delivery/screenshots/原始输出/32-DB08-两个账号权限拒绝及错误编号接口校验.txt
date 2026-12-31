@@ -1,0 +1,16 @@
+SQL: SELECT SUBSTRING_INDEX(USER(),'@',1),CURRENT_ROLE(),CONNECTION_ID()
+[('tech1', '`ls_technician`@`%`', 194)]
+SQL: SELECT DISTINCT id,staff_no,name FROM v_my_profile
+[(1, 'T001', '林一')]
+SQL: SELECT id FROM technician LIMIT 1
+1142 42000 SELECT command denied
+
+SQL: SELECT SUBSTRING_INDEX(USER(),'@',1),CURRENT_ROLE(),CONNECTION_ID()
+[('tech2', '`ls_technician`@`%`', 195)]
+SQL: SELECT DISTINCT id,staff_no,name FROM v_my_profile
+[(2, 'T002', '沈二')]
+SQL: SELECT id FROM technician LIMIT 1
+1142 42000 SELECT command denied
+
+POST /api/v1/master-data/instruments EM-18
+400 BAD REQUEST {'data': None, 'error': {'code': 'INVALID_INPUT', 'message': '仪器编号示例 EM-0001'}, 'ok': False}
